@@ -8,11 +8,9 @@ import { empfehlungLesen, pruefeAnfrage } from '../server/leseberatung.ts';
 const buch = { id: 'OL42W', titel: 'Ein Testbuch', autor: 'A. Beispiel', themen: ['Fantasy'] };
 const auswahl = { stimmung: 'Magisch & abenteuerlich', buecher: [buch] };
 
-function openAIEreignisse(...ereignisse) {
+function geminiEreignisse(...ereignisse) {
   const encoder = new TextEncoder();
-  const zeilen = ereignisse.map(ereignis =>
-    `event: ${ereignis.type}\r\ndata: ${JSON.stringify(ereignis)}\r\n\r\n`,
-  );
+  const zeilen = ereignisse.map(ereignis => `data: ${JSON.stringify(ereignis)}\r\n\r\n`);
   const bytes = encoder.encode(zeilen.join(''));
   return new ReadableStream({
     start(controller) {
@@ -22,11 +20,13 @@ function openAIEreignisse(...ereignisse) {
   });
 }
 
-function openAIAntwort(...teile) {
-  return openAIEreignisse(
-    { type: 'response.created' },
-    ...teile.map(delta => ({ type: 'response.output_text.delta', delta })),
-    { type: 'response.completed' },
+function geminiTeil(text, finishReason) {
+  return { candidates: [{ content: { parts: [{ text }] }, finishReason }] };
+}
+
+function geminiAntwort(...teile) {
+  return geminiEreignisse(
+    ...teile.map((text, index) => geminiTeil(text, index === teile.length - 1 ? 'STOP' : undefined)),
   );
 }
 
@@ -46,8 +46,8 @@ test('Beratung: ungültige Daten und leere Auswahl ablehnen', () => {
   assert.equal(pruefeAnfrage({ ...auswahl, buecher: [{ ...buch, id: 'ungültig' }] }), null);
 });
 
-test('OpenAI: fragmentierte ID und UTF-8-Text schrittweise weitergeben', async () => {
-  const stream = openAIAntwort('OL', '42W\nEine ungewöhnliche', ' Wahl für dich.');
+test('Gemini: fragmentierte ID und UTF-8-Text schrittweise weitergeben', async () => {
+  const stream = geminiAntwort('OL', '42W\nEine ungewöhnliche', ' Wahl für dich.');
   assert.deepEqual(await Array.fromAsync(empfehlungLesen(stream, [buch])), [
     { art: 'buch', id: buch.id },
     { art: 'text', text: 'Eine ungewöhnliche' },
@@ -56,20 +56,20 @@ test('OpenAI: fragmentierte ID und UTF-8-Text schrittweise weitergeben', async (
   ]);
 });
 
-test('OpenAI: Titel außerhalb der Auswahl ablehnen', async () => {
-  const ereignisse = await Array.fromAsync(empfehlungLesen(openAIAntwort('OL999W\nEin Tipp'), [buch]));
+test('Gemini: Titel außerhalb der Auswahl ablehnen', async () => {
+  const ereignisse = await Array.fromAsync(empfehlungLesen(geminiAntwort('OL999W\nEin Tipp'), [buch]));
   assert.equal(ereignisse.length, 1);
   assert.equal(ereignisse[0].art, 'fehler');
 });
 
-test('OpenAI: abgebrochene oder unvollständige Ausgaben nicht als Erfolg melden', async () => {
-  const beginn = { type: 'response.output_text.delta', delta: 'OL42W\nDer Anfang eines Tipps' };
-  for (const ende of [[], [{ type: 'response.incomplete' }], [{ type: 'response.failed' }]]) {
-    const ereignisse = await Array.fromAsync(empfehlungLesen(openAIEreignisse(beginn, ...ende), [buch]));
+test('Gemini: abgebrochene oder unvollständige Ausgaben nicht als Erfolg melden', async () => {
+  const beginn = geminiTeil('OL42W\nDer Anfang eines Tipps');
+  for (const ende of [[], [geminiTeil('', 'MAX_TOKENS')], [{ error: { code: 429 } }]]) {
+    const ereignisse = await Array.fromAsync(empfehlungLesen(geminiEreignisse(beginn, ...ende), [buch]));
     assert.equal(ereignisse.at(-1).art, 'fehler');
     assert.ok(!ereignisse.some(ereignis => ereignis.art === 'fertig'));
   }
-  const ohneText = await Array.fromAsync(empfehlungLesen(openAIAntwort('OL42W\n'), [buch]));
+  const ohneText = await Array.fromAsync(empfehlungLesen(geminiAntwort('OL42W\n'), [buch]));
   assert.equal(ohneText.at(-1).art, 'fehler');
 });
 
@@ -84,28 +84,25 @@ async function mitTestServer(konfiguration, pruefen) {
   }
 }
 
-test('API: eine fehlende OpenAI-Konfiguration verständlich melden', async () => {
+test('API: eine fehlende Gemini-Konfiguration verständlich melden', async () => {
   await mitTestServer({ apiKey: '', modell: 'unbenutzt' }, async url => {
     const antwort = await fetch(url, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(auswahl),
     });
     assert.equal(antwort.status, 503);
-    assert.match((await antwort.json()).fehler, /OpenAI-API-Schlüssel/);
+    assert.match((await antwort.json()).fehler, /Gemini-API-Schlüssel/);
   });
 });
 
-test('API: OpenAI-Stream über HTTP weitergeben', async t => {
+test('API: Gemini-Stream über HTTP weitergeben', async t => {
   const clientFetch = globalThis.fetch;
-  const openai = t.mock.method(globalThis, 'fetch', async (url, anfrage) => {
-    assert.equal(url, 'https://api.openai.com/v1/responses');
-    assert.equal(anfrage.headers.Authorization, 'Bearer test-schluessel');
+  const gemini = t.mock.method(globalThis, 'fetch', async (url, anfrage) => {
+    assert.equal(url, 'https://generativelanguage.googleapis.com/v1beta/models/test-modell:streamGenerateContent?alt=sse');
+    assert.equal(anfrage.headers['x-goog-api-key'], 'test-schluessel');
     assert.equal(anfrage.method, 'POST');
     const daten = JSON.parse(anfrage.body);
-    assert.equal(daten.model, 'test-modell');
-    assert.equal(daten.stream, true);
-    assert.equal(daten.store, false);
-    assert.deepEqual(JSON.parse(daten.input), auswahl);
-    return new Response(openAIAntwort('OL42W\n', 'Passt zur Stimmung. ', 'Der Tipp bleibt spoilerfrei.'));
+    assert.deepEqual(JSON.parse(daten.contents[0].parts[0].text), auswahl);
+    return new Response(geminiAntwort('OL42W\n', 'Passt zur Stimmung. ', 'Der Tipp bleibt spoilerfrei.'));
   });
 
   await mitTestServer({ apiKey: 'test-schluessel', modell: 'test-modell' }, async url => {
@@ -122,6 +119,6 @@ test('API: OpenAI-Stream über HTTP weitergeben', async t => {
       { art: 'text', text: 'Der Tipp bleibt spoilerfrei.' },
       { art: 'fertig' },
     ]);
-    assert.equal(openai.mock.callCount(), 1);
+    assert.equal(gemini.mock.callCount(), 1);
   });
 });

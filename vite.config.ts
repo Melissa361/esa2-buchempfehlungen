@@ -3,10 +3,10 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { erstelleApi } from './server/api.ts';
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), 'OPENAI_');
+  const env = loadEnv(mode, process.cwd(), 'GEMINI_');
   const api = erstelleApi({
-    apiKey: (env.OPENAI_API_KEY ?? '').trim(),
-    modell: env.OPENAI_MODEL?.trim() || 'gpt-5.4-mini',
+    apiKey: (env.GEMINI_API_KEY ?? '').trim(),
+    modell: env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
   });
   const leseApi: Plugin = {
     name: 'leseregal-api',
