@@ -50,8 +50,4 @@ Dieser Stand wurde mit Codex vorbereitet. Vor der Abgabe trägt die Gruppe hier 
 
 ## Einsatz von KI
 
-In meiner Reflexion zu ESA 1 habe ich den KI-Einsatz so beschrieben:
-
-> Die KI (ChatGPT) half mir vor allem bei der Namensfindung für die Webseite und bei der Erstellung spoilerfreier Kurztexte. Außerdem war sie besonders hilfreich bei der Fehlersuche, weil man nach längerer Arbeit am eigenen Code leicht den Blick für kleine Fehler verliert.
-
-Für ESA 2 habe ich Codex auch für die Umsetzung der React-App, das Einbinden der APIs und die automatisierten Tests eingesetzt. So ist aus dem ursprünglichen Bücherregal eine App entstanden, in der man Bücher suchen, merken und sich einen Lesetipp holen kann. Für den Lesetipp nutzt die App Gemini. Es wählt ein Buch aus der aktuellen Auswahl und erklärt spoilerfrei, warum es zur Lesestimmung passt.
+Wie schon bei ESA 1 war die KI (ChatGPT) besonders bei der Fehlersuche hilfreich, weil man nach längerer Arbeit am Code leicht den Blick für kleine Fehler verliert. In der App selbst kommt Gemini zum Einsatz. Es empfiehlt aus den ausgewählten Büchern einen Titel und erklärt spoilerfrei, warum er zur gewählten Lesestimmung passt.
