@@ -50,8 +50,8 @@ Dieser Stand wurde mit Codex vorbereitet. Vor der Abgabe trägt die Gruppe hier 
 
 ## Einsatz von KI
 
-Codex half beim Entwurf der drei Ansichten, bei der Umsetzung mit React und TypeScript, beim serverseitigen Zugriff auf die APIs sowie bei der Formulierung der README und der Erstellung automatisierter Tests. Das Ergebnis ist ein Projektstand, den die Gruppe anhand der Such-, Regal- und Beratungsabläufe überprüfen und weiterentwickeln kann. Gemini übernimmt innerhalb der Anwendung die Auswahl und Begründung eines Lesetipps.
+In meiner Reflexion zu ESA 1 habe ich den KI-Einsatz so beschrieben:
 
-## Abgabe
+> Die KI (ChatGPT) half mir vor allem bei der Namensfindung für die Webseite und bei der Erstellung spoilerfreier Kurztexte. Außerdem war sie besonders hilfreich bei der Fehlersuche, weil man nach längerer Arbeit am eigenen Code leicht den Blick für kleine Fehler verliert.
 
-Im Abgabeordner ESA 2 im Online-Campus sind die **GitHub-Repository-URL** und die **Namen aller Gruppenmitglieder** einzutragen. Pro Gruppe gibt es ein Repository.
+Für ESA 2 habe ich Codex auch für die Umsetzung der React-App, das Einbinden der APIs und die automatisierten Tests eingesetzt. So ist aus dem ursprünglichen Bücherregal eine App entstanden, in der man Bücher suchen, merken und sich einen Lesetipp holen kann. Für den Lesetipp nutzt die App Gemini. Es wählt ein Buch aus der aktuellen Auswahl und erklärt spoilerfrei, warum es zur Lesestimmung passt.
