@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { sucheBuecher } from './buchsuche.ts';
-import { empfehlungLesen, holeGeminiStream, pruefeAnfrage } from './leseberatung.ts';
+import { empfehlungLesen, holeOpenAIStream, OpenAIAnfrageFehler, pruefeAnfrage } from './leseberatung.ts';
 
 interface ApiKonfiguration {
   apiKey: string;
@@ -63,7 +63,7 @@ export function erstelleApi(konfiguration: ApiKonfiguration) {
       return;
     }
     if (!konfiguration.apiKey) {
-      json(res, 503, { fehler: 'Die Leseberatung braucht einen Gemini-API-Schlüssel. Die Einrichtung steht in der README.' });
+      json(res, 503, { fehler: 'Die Leseberatung braucht einen OpenAI-API-Schlüssel. Die Einrichtung steht in der README.' });
       return;
     }
     if (beratungLaeuft) {
@@ -81,15 +81,15 @@ export function erstelleApi(konfiguration: ApiKonfiguration) {
         json(res, 400, { fehler: 'Wähle eine Lesestimmung und bis zu acht gültige Bücher.' });
         return;
       }
-      let geminiStream: ReadableStream<Uint8Array>;
+      let openAIStream: ReadableStream<Uint8Array>;
       try {
-        geminiStream = await holeGeminiStream(
+        openAIStream = await holeOpenAIStream(
           konfiguration.apiKey, konfiguration.modell, anfrage,
           AbortSignal.any([abbruch.signal, AbortSignal.timeout(35_000)]),
         );
       } catch (fehler) {
         if (!abbruch.signal.aborted) {
-          const meldung = fehler instanceof Error && /^(Gemini|Das Gemini|Das eingestellte|Die KI)/.test(fehler.message)
+          const meldung = fehler instanceof OpenAIAnfrageFehler
             ? fehler.message : 'Die KI antwortet gerade nicht. Versuche es erneut.';
           json(res, 502, { fehler: meldung });
         }
@@ -101,7 +101,7 @@ export function erstelleApi(konfiguration: ApiKonfiguration) {
         'X-Accel-Buffering': 'no',
       });
       res.flushHeaders();
-      for await (const ereignis of empfehlungLesen(geminiStream, anfrage.buecher)) {
+      for await (const ereignis of empfehlungLesen(openAIStream, anfrage.buecher)) {
         if (abbruch.signal.aborted) break;
         res.write(JSON.stringify(ereignis) + '\n');
       }

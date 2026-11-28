@@ -29,7 +29,7 @@ export default function Leseberatung({ treffer, leseregal }: LeseberatungProps) 
   return (
     <section className="rahmen seite innenseite" aria-labelledby="beratung-titel">
       <h1 id="beratung-titel">Leseberatung</h1>
-      <p className="intro">Wähle eine Stimmung. Gemini sucht aus deiner Auswahl einen passenden Titel aus und erklärt spoilerfrei, warum er dazu passt.</p>
+      <p className="intro">Wähle eine Stimmung. Die Leseberatung wählt mithilfe von OpenAI einen passenden Titel aus deiner Auswahl und erklärt spoilerfrei, warum er dazu passt.</p>
       <div className="beratungsfeld">
         <form onSubmit={absenden}>
           <fieldset disabled={beschaeftigt}>
@@ -64,7 +64,7 @@ export default function Leseberatung({ treffer, leseregal }: LeseberatungProps) 
             <button type="submit" className="primaer" disabled={auswahl.length === 0 || beschaeftigt}><Sparkles size={19} aria-hidden="true" /> Lesetipp finden</button>
             {beschaeftigt && <button type="button" className="sekundaer" onClick={abbrechen}>Abbrechen</button>}
           </div>
-          <p className="leise datennotiz">Für den Tipp werden deine gewählte Stimmung und die Angaben zu diesen Büchern an Gemini übermittelt.</p>
+          <p className="leise datennotiz">Für den Tipp werden deine gewählte Stimmung und die Angaben zu diesen Büchern an OpenAI übermittelt.</p>
         </form>
       </div>
       <p className="nur-vorlesen" role="status">{beschaeftigt ? 'Der Lesetipp wird erstellt.' : ergebnis.phase === 'fertig' ? 'Der Lesetipp ist fertig.' : ''}</p>
