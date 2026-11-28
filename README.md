@@ -46,7 +46,9 @@ Die automatischen Tests prüfen die Verarbeitung der Open-Library-Daten, die Ein
 
 ## Aufgabenverteilung
 
-Dieser Stand wurde mit Codex vorbereitet. Vor der Abgabe trägt die Gruppe hier die Namen und die tatsächlich übernommenen Beiträge ein. Die einzelnen Beiträge sollen auch in den Commits der jeweiligen Personen nachvollziehbar sein. Mögliche Bereiche für die Aufteilung sind Katalogsuche und Fehlerzustände, Regal und Bedienung sowie Leseberatung mit Live-Test. Die Liste beschreibt Vorschläge, bis die Gruppe ihre Beiträge festgehalten hat.
+Wir haben die ESA 2 in gemeinsamen Meetings erarbeitet. Dabei haben wir besprochen, wie die Buchsuche, das Leseregal und die KI-Leseberatung zusammenspielen sollen, und die Entscheidungen zur Umsetzung gemeinsam getroffen. Eine feste Aufteilung in einzelne Bereiche erschien uns wenig sinnvoll, weil Änderungen an einer Funktion oft auch die anderen betroffen haben. Uns war wichtig, dass jeder von uns den Aufbau der App versteht und die Entscheidungen nachvollziehen können.
+
+Anschließend hat sich jede Person noch einmal in Ruhe Zeit genommen, die Anwendung, den Code und die Dokumentation durchzugehen. So konnten wir offene Fragen und Verbesserungsvorschläge sammeln und beim nächsten Treffen gemeinsam besprechen.
 
 ## Einsatz von KI
 
