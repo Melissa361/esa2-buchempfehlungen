@@ -46,6 +46,13 @@ npm run build
 
 Die automatischen Tests prüfen die Verarbeitung der Open-Library-Daten, die Eingaben für die Beratung und das Streaming anhand simulierter Gemini-Antworten. Für einen Live-Test in der App nach „Fourth Wing“ suchen, einen Treffer merken, den Lesestatus im Regal ändern und den Browser neu laden. Mit eingerichtetem Schlüssel anschließend einen Tipp aus den Suchtreffern erzeugen und am Bildschirm prüfen, ob die Begründung beim Eintreffen sichtbar wächst. Mit `npm run preview` kann auch der erstellte Build lokal einschließlich der API-Routen geprüft werden.
 
+### Häufige Probleme
+
+- **`npm install` schlägt fehl:** Mit `node -v` die Version prüfen. Es wird Node.js ab 22.12 benötigt.
+- **„Die Leseberatung braucht einen Gemini-API-Schlüssel“:** Die `.env` fehlt oder der Schlüssel ist leer. Nach dem Eintragen den Server neu starten.
+- **„Gemini hat ein Nutzungslimit erreicht“:** Das kostenlose Kontingent ist ausgeschöpft. Später erneut versuchen oder das Kontingent in Google AI Studio prüfen.
+- **„Das in GEMINI_MODEL eingestellte Modell ist nicht verfügbar“:** Den Eintrag `GEMINI_MODEL` in der `.env` löschen, damit das Standardmodell verwendet wird.
+
 ## Aufgabenverteilung
 
 Wir haben die ESA 2 in gemeinsamen Meetings erarbeitet. Dabei haben wir besprochen, wie die Buchsuche, das Leseregal und die KI-Leseberatung zusammenspielen sollen, und die Entscheidungen zur Umsetzung gemeinsam getroffen. Eine feste Aufteilung in einzelne Bereiche erschien uns wenig sinnvoll, weil Änderungen an einer Funktion oft auch die anderen betroffen haben. Uns war wichtig, dass jeder von uns den Aufbau der App versteht und die Entscheidungen nachvollziehen können.
@@ -54,4 +61,4 @@ Anschließend hat sich jede Person noch einmal in Ruhe Zeit genommen, die Anwend
 
 ## Einsatz von KI
 
-Wie schon bei ESA 1 war die KI (ChatGPT) besonders bei der Fehlersuche hilfreich, weil man nach längerer Arbeit am Code leicht den Blick für kleine Fehler verliert. In der App selbst kommt Gemini zum Einsatz. Es empfiehlt aus den ausgewählten Büchern einen Titel und erklärt spoilerfrei, warum er zur gewählten Lesestimmung passt.
+Wie bereits bei ESA 1 erwies sich der Einsatz von KI-Tools (ChatGPT und Claude) insbesondere bei der Fehlersuche als hilfreich, da nach längerer Arbeit am Code kleinere Fehler leicht übersehen werden können. Innerhalb der App kommt Gemini zum Einsatz, um aus den ausgewählten Büchern einen passenden Titel zu empfehlen und spoilerfrei zu begründen, weshalb dieser der gewählten Lesestimmung entspricht. Kleinere Anpassungen und Verbesserungen an den Tests sowie an der Benutzeroberfläche wurden von Teresa umgesetzt, wobei Claude unterstützend bei der Fehlersuche eingesetzt wurde.
