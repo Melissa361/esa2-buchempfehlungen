@@ -57,9 +57,10 @@ Die automatischen Tests prüfen die Verarbeitung der Open-Library-Daten, die Ein
 
 Wir haben die ESA 2 in gemeinsamen Meetings erarbeitet. Dabei haben wir besprochen, wie die Buchsuche, das Leseregal und die KI-Leseberatung zusammenspielen sollen, und die Entscheidungen zur Umsetzung gemeinsam getroffen. Eine feste Aufteilung in einzelne Bereiche erschien uns wenig sinnvoll, weil Änderungen an einer Funktion oft auch die anderen betroffen haben. Uns war wichtig, dass jeder von uns den Aufbau der App versteht und die Entscheidungen nachvollziehen können.
 
+Anschließend hat sich jede Person noch einmal in Ruhe Zeit genommen, die Anwendung, den Code und die Dokumentation durchzugehen. So konnten wir offene Fragen und Verbesserungsvorschläge sammeln und beim nächsten Treffen gemeinsam besprechen.
+
 Die gemeinsam erarbeitete Grundversion wurde über Melissas Account eingecheckt, Teresa ist dort als Co-Autorin eingetragen. Die Verbesserungen, die Teresa beim Durchgehen gesammelt hat (zusätzlicher Test, Buchlinks im neuen Tab, Anzahl im Regal-Filter, Ergänzungen in der README), hat sie anschließend selbst umgesetzt und eingecheckt.
 
-Anschließend hat sich jede Person noch einmal in Ruhe Zeit genommen, die Anwendung, den Code und die Dokumentation durchzugehen. So konnten wir offene Fragen und Verbesserungsvorschläge sammeln und beim nächsten Treffen gemeinsam besprechen.
 
 ## Einsatz von KI
 
