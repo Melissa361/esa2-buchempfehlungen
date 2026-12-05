@@ -122,3 +122,11 @@ test('API: Gemini-Stream über HTTP weitergeben', async t => {
     assert.equal(gemini.mock.callCount(), 1);
   });
 });
+
+
+test('Beratung: höchstens acht Bücher annehmen und doppelte zusammenfassen', () => {
+  const neunBuecher = Array.from({ length: 9 }, (_, i) => ({ ...buch, id: `OL${i + 1}W` }));
+  assert.equal(pruefeAnfrage({ ...auswahl, buecher: neunBuecher }), null);
+  assert.equal(pruefeAnfrage({ ...auswahl, buecher: neunBuecher.slice(0, 8) }).buecher.length, 8);
+  assert.deepEqual(pruefeAnfrage({ ...auswahl, buecher: [buch, buch] }).buecher, [buch]);
+});
