@@ -19,7 +19,7 @@ export default function Buchkarte({ buch, aktionen }: BuchkartenProps) {
         )}
       </div>
       <div className="buchkarte-inhalt">
-        <h3><a href={`https://openlibrary.org/works/${buch.id}`}>{buch.titel}</a></h3>
+        <h3><a href={`https://openlibrary.org/works/${buch.id}`} target="_blank" rel="noopener noreferrer">{buch.titel}</a></h3>
         <p>{buch.autor}{buch.jahr !== undefined ? ` · ${buch.jahr}` : ''}</p>
         <div className="buchaktionen">{aktionen}</div>
       </div>
