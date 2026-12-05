@@ -28,7 +28,7 @@ export default function Regal({ leseregal }: RegalProps) {
               setFilter(lesestatus.find(status => status === e.target.value) ?? 'Alle');
             }}>
               <option>Alle</option>
-              {lesestatus.map(status => <option key={status}>{status}</option>)}
+              {lesestatus.map(status => <option key={status} value={status}>{status} ({leseregal.regal.filter(eintrag => eintrag.status === status).length})</option>)}
             </select>
           </div>
           <p role="status" className="leise">{eintraege.length === 0 ? 'Keine Bücher mit diesem Status.' : `${eintraege.length} im Regal angezeigt`}</p>
